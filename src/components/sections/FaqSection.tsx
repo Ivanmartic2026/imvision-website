@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useId } from "react";
+import { useState, useEffect, useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
@@ -19,6 +19,35 @@ export function FaqSection({ locale = "en" }: { locale?: Locale }) {
   const baseId = useId();
   const faqs = getFaqForLocale();
 
+  // Deep links: each question gets a stable slug so a specific answer can be
+  // shared and indexed (e.g. /#faq-what-is-pixel-pitch). Opening the page with
+  // such a hash expands that item and focuses it.
+  const slugify = (value: string) =>
+    value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60);
+
+  useEffect(() => {
+    const applyHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (!hash) return;
+      const index = faqs.findIndex((faq) => slugify(faq.question["en"]) === hash);
+      if (index >= 0) {
+        setOpenIndex(index);
+        const el = document.getElementById(hash);
+        el?.scrollIntoView({ block: "center" });
+        el?.focus({ preventScroll: true });
+      }
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, [faqs]);
+
   // Build the JSON-LD payload from the current locale's FAQ items.
   // Each item is a simple { question, answer } shape that faqLd expects.
   const faqLdItems = faqs.map((faq) => ({
@@ -27,7 +56,7 @@ export function FaqSection({ locale = "en" }: { locale?: Locale }) {
   }));
 
   return (
-    <section className="section section-space bg-background" aria-labelledby="faq-title">
+    <section id="faq" className="section section-space bg-background" aria-labelledby="faq-title">
       <JsonLd data={faqLd(faqLdItems)} />
       <div className="section-inner">
         <div className="max-w-4xl">
@@ -50,7 +79,9 @@ export function FaqSection({ locale = "en" }: { locale?: Locale }) {
             return (
               <div
                 key={faq.question[locale]}
-                className="rounded-[24px_8px_24px_24px] border border-border-subtle bg-bg-elevated transition-colors duration-[700ms] hover:border-border-strong"
+                id={slugify(faq.question["en"])}
+                tabIndex={-1}
+                className="scroll-mt-28 rounded-[24px_8px_24px_24px] border border-border-subtle bg-bg-elevated transition-colors duration-[700ms] outline-none hover:border-border-strong focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {/* Trigger button — fully keyboard accessible out of the box. */}
                 <button

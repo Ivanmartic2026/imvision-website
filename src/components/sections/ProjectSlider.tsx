@@ -149,6 +149,28 @@ export function ProjectSlider({ locale = "en" }: ProjectSliderProps) {
     el.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: "smooth" });
   };
 
+  // Jump straight to a project from the dot rail. On mobile/tablet it scrolls the
+  // native track; on desktop it moves the pinned track by card width.
+  const goToIndex = (index: number) => {
+    const nativeEl = nativeTrackRef.current;
+    const card = nativeEl?.firstElementChild as HTMLElement | null;
+    if (nativeEl && card) {
+      const gap = 24;
+      nativeEl.scrollTo({ left: index * (card.offsetWidth + gap), behavior: "smooth" });
+      return;
+    }
+    // Desktop: shift the scroll container so the card lands in view.
+    const section = sectionRef.current;
+    if (!section) return;
+    const total = slides.length - 1;
+    if (total <= 0) return;
+    const ratio = index / total;
+    const rect = section.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollable = Math.max(section.offsetHeight - window.innerHeight, 1);
+    window.scrollTo({ top: sectionTop + scrollable * ratio, behavior: "smooth" });
+  };
+
   const renderCard = (
     project: Project,
     index: number,
@@ -295,10 +317,30 @@ export function ProjectSlider({ locale = "en" }: ProjectSliderProps) {
                 style={{ width: progressWidth }}
               />
             </div>
-            <div className="font-mono text-xs uppercase tracking-[0.12em] text-text-muted">
-              <span className="text-text-primary">{String(activeIndex + 1).padStart(2, "0")}</span>
-              {" / "}
-              {String(slides.length).padStart(2, "0")}
+            <div className="flex items-center gap-6">
+              {/* Dot rail: pick a project directly instead of stepping through. */}
+              <div className="flex items-center gap-2" role="group" aria-label={locale === "sv" ? "Välj projekt" : "Choose project"}>
+                {slides.map((project, index) => (
+                  <button
+                    key={project.slug}
+                    type="button"
+                    onClick={() => goToIndex(index)}
+                    aria-label={(locale === "sv" ? "Visa " : "Show ") + project.title}
+                    aria-current={index === activeIndex ? "true" : undefined}
+                    className={[
+                      "h-2 rounded-full transition-all duration-300",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                      "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                      index === activeIndex ? "w-6 bg-accent" : "w-2 bg-border-strong hover:bg-text-muted",
+                    ].join(" ")}
+                  />
+                ))}
+              </div>
+              <div className="font-mono text-xs uppercase tracking-[0.12em] text-text-muted">
+                <span className="text-text-primary">{String(activeIndex + 1).padStart(2, "0")}</span>
+                {" / "}
+                {String(slides.length).padStart(2, "0")}
+              </div>
             </div>
           </div>
         </div>

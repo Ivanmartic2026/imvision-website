@@ -42,7 +42,7 @@ const clients =
 
 export function ProofSection({ locale = "en" }: { locale?: Locale }) {
   return (
-    <section className="section section-space bg-background" aria-labelledby="proof-title">
+    <section id="proof" className="section section-space bg-background" aria-labelledby="proof-title">
       <div className="section-inner">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

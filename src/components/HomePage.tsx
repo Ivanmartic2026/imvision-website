@@ -9,6 +9,7 @@ import { ProofSection } from "@/components/sections/ProofSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { BusinessIntro } from "@/components/sections/BusinessIntro";
+import { SectionNav } from "@/components/layout/SectionNav";
 import { Locale } from "@/lib/i18n";
 
 /**
@@ -27,6 +28,19 @@ export function HomePage({ locale = "en" }: { locale?: Locale }) {
       {/* The hero <Image> below carries `priority`, so Next emits the optimized
           LCP preload (imagesrcset) automatically — no manual <link>. */}
       <Header locale={locale} />
+      <SectionNav
+        locale={locale}
+        items={[
+          { id: "proof", label: locale === "sv" ? "Bevis" : "Proof" },
+          { id: "positioning", label: locale === "sv" ? "Positionering" : "Approach" },
+          { id: "services", label: locale === "sv" ? "Tjänster" : "Services" },
+          { id: "projekt-slider", label: locale === "sv" ? "Projekt" : "Projects" },
+          { id: "process", label: locale === "sv" ? "Process" : "Process" },
+          { id: "technology", label: locale === "sv" ? "Teknik" : "Technology" },
+          { id: "faq", label: locale === "sv" ? "Frågor" : "FAQ" },
+          { id: "contact", label: locale === "sv" ? "Kontakt" : "Contact" },
+        ]}
+      />
       <main id="main-content">
         <Hero locale={locale} />
         <ProofSection locale={locale} />

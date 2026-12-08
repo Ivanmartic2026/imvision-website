@@ -6,7 +6,7 @@ export function BusinessIntro({ locale = "en" }: { locale?: Locale }) {
     <section
       className="theme-light section section-space relative z-20 -mt-8 rounded-tl-[32px] rounded-tr-[8px] bg-background text-text-primary"
       aria-labelledby="business-intro-title"
-    >
+     id="positioning">
       <div className="section-inner border-b border-border-subtle pb-20 md:pb-28 lg:pb-36">
         <div>
           <SectionLabel>{locale === "sv" ? "IM Vision" : "IM Vision"}</SectionLabel>
