@@ -404,3 +404,18 @@ h1, h2, h3, h4, .display-xl, .display-lg, .heading-section, .h2-display, .h2-sub
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Screen-reader-only utility. Tailwind v4 does not ship this by default, and the
+   site relies on it to publish the literal value of animated counters while the
+   animated digits are aria-hidden. */
+@utility sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

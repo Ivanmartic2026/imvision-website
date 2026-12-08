@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Locale, localizedHref } from "@/lib/i18n";
+import { CountFromText } from "@/components/effects/Counter";
 
 /* ------------------------------------------------------------------ */
 /* Proof band — the one evidence row on the home page.                 */
@@ -74,7 +75,7 @@ export function ProofSection({ locale = "en" }: { locale?: Locale }) {
               {facts[locale].map((fact) => (
                 <div key={fact.label} className="bg-bg-elevated px-6 py-8 sm:px-7 lg:py-10">
                   <dd className="font-[var(--font-heading)] text-3xl font-semibold leading-none tracking-[-0.03em] text-text-primary sm:text-4xl">
-                    {fact.value}
+                    <CountFromText text={fact.value} />
                   </dd>
                   <dt className="mt-3 text-sm leading-relaxed text-text-secondary">
                     {fact.label}
