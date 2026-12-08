@@ -241,7 +241,7 @@ export function LiquidGlass({
   const reduceMotion = useReducedMotion();
   const [failed, setFailed] = useState(false);
 
-  const renderFrame = useCallback(() => {
+  const renderFrame = useCallback((pointerX = 0, pointerY = 0) => {
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
@@ -317,7 +317,7 @@ export function LiquidGlass({
     gl.uniform1f(u("u_frost"), frost);
     gl.uniform1f(u("u_specular"), specular);
     gl.uniform1f(u("u_fresnel"), fresnel);
-    gl.uniform2f(u("u_pointer"), 0, 0);
+    gl.uniform2f(u("u_pointer"), pointerX, pointerY);
     const [r, g, b] = hexToRgb(tint);
     gl.uniform3f(u("u_tint"), r, g, b);
 
@@ -343,12 +343,43 @@ export function LiquidGlass({
     window.addEventListener("resize", schedule);
     document.fonts?.ready.then(schedule).catch(() => {});
 
+    // Pointer tilt: the light source shifts with the cursor, so the refraction
+    // and the specular highlight move as the glass is "looked at". Skipped
+    // entirely under reduced motion (the effect block already returns early).
+    let lastX = 0;
+    let lastY = 0;
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      if (!wrap) return;
+      const r = wrap.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return;
+      const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+      lastX = Math.max(-1, Math.min(1, nx));
+      lastY = Math.max(-1, Math.min(1, ny));
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => renderFrame(lastX, -lastY));
+    };
+    const onLeave = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => renderFrame(0, 0));
+    };
+    if (wrap && !reduceMotion) {
+      wrap.addEventListener("pointermove", onMove);
+      wrap.addEventListener("pointerleave", onLeave);
+    }
+
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(frame);
       ro?.disconnect();
       window.removeEventListener("resize", schedule);
+      if (wrap) {
+        wrap.removeEventListener("pointermove", onMove);
+        wrap.removeEventListener("pointerleave", onLeave);
+      }
     };
-  }, [renderFrame]);
+  }, [renderFrame, reduceMotion]);
 
   // Fallback: plain gradient text, so the hero never loses its message.
   if (failed) {
