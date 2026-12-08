@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // this, opening `next dev` from another machine on the LAN/Tailscale serves
   // the HTML but never hydrates React — every <Reveal> stays at opacity:0 and
   // the page looks empty. No effect on `next build` / production.
-  allowedDevOrigins: ["100.64.153.89", "192.168.11.120"],
+  allowedDevOrigins: ["100.64.153.89", "192.168.11.120", "100.109.73.26", "172.17.20.153", "IMPro-3.local"],
   // Server runtime (Vercel) — NOT static export — so App Router API routes
   // (e.g. /api/contact) run server-side. Do not re-add `output: "export"`.
   images: {
