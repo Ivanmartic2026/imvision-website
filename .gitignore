@@ -43,3 +43,8 @@ node_modules/
 .next/
 dist/
 dist-preview.zip
+
+# Internal design exploration — local only, must never reach production.
+# The page lives under src/app/design-demo/ so it runs with `npm run dev`,
+# but it is deliberately untracked: a push can never publish it.
+src/app/design-demo/
