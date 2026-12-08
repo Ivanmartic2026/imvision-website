@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -19,13 +19,13 @@ import { AnalyticsEvent, pushEvent } from "@/lib/analytics";
 const contactSchema = z.object({
   category: z.enum(["buy", "rental", "service"]),
   name: z.string().min(2, "required"),
-  phone: z.string().min(6, "required"),
+  phone: z.string().optional(),
   email: z.string().email("invalid"),
   company: z.string().optional(),
   eventDate: z.string().optional(),
   location: z.string().optional(),
   installation: z.string().optional(),
-  message: z.string().min(10, "min"),
+  message: z.string().optional(),
   honeypot: z.string().max(0, "spam").optional(),
 });
 
@@ -253,9 +253,9 @@ export function ContactForm({
       // Stable, unlocalised key — the server routes on this, not the display title.
       formData.append("categoryKey", config.value);
       formData.append("name", data.name);
-      formData.append("phone", data.phone);
+      if (data.phone) formData.append("phone", data.phone);
       formData.append("email", data.email);
-      formData.append("message", data.message);
+      if (data.message) formData.append("message", data.message);
       formData.append("locale", locale);
       if (data.company) formData.append("company", data.company);
       if (data.eventDate) formData.append("eventDate", data.eventDate);
@@ -440,7 +440,7 @@ export function ContactForm({
             />
           </FormField>
 
-          <FormField id={`${formId}-phone`} label={t.common.phone} required error={getErrorMessage("phone")}>
+          <FormField id={`${formId}-phone`} label={`${t.common.phone} ${optionalSuffix}`} error={getErrorMessage("phone")}>
             <Input
               id={`${formId}-phone`}
               type="tel"
@@ -464,6 +464,21 @@ export function ContactForm({
             />
           </FormField>
 
+          {/* Optional project detail is collapsed by default: the form asks only
+              for what is needed to reply (category, name, e-mail). Everything
+              else is genuinely optional and made visible on demand, which keeps
+              the first screen from reading as a long form. */}
+          <details className="group/details sm:col-span-2 lg:col-span-3 rounded-[12px_4px_12px_12px] border border-border-subtle bg-bg-surface/40">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">
+              <span>
+                {locale === "sv" ? "Lägg till detaljer" : "Add project details"}
+                <span className="ml-2 text-xs font-normal text-text-muted">
+                  {locale === "sv" ? "(valfritt)" : "(optional)"}
+                </span>
+              </span>
+              <ChevronDown size={18} className="shrink-0 text-accent transition-transform group-open/details:rotate-180" />
+            </summary>
+            <div className="grid gap-3.5 border-t border-border-subtle p-5 sm:grid-cols-2 lg:grid-cols-3">
           <FormField
             id={`${formId}-company`}
             label={`${t.common.company} ${optionalSuffix}`}
@@ -510,6 +525,9 @@ export function ContactForm({
 
           {isPanel && <div className="sm:col-span-2">{fileField}</div>}
 
+            </div>
+          </details>
+
           <FormField
             id={`${formId}-message`}
             label={
@@ -519,7 +537,6 @@ export function ContactForm({
                   : "Describe the issue"
                 : t.common.message
             }
-            required
             error={getErrorMessage("message")}
             className={isPanel ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-2"}
           >
