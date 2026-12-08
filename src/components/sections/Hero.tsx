@@ -24,7 +24,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
     <section
       ref={heroRef}
       id="hero"
-      className="theme-dark relative mb-16 min-h-svh overflow-hidden bg-[#070807] lg:mb-24 lg:min-h-[900px]"
+      className="theme-dark relative mb-16 overflow-hidden bg-[#070807] sm:min-h-svh lg:mb-24 lg:min-h-[900px]"
       aria-labelledby="hero-title"
     >
       <motion.div
@@ -56,7 +56,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
       <div className="image-grid-overlay absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#070807] to-transparent" />
 
-      <div className="section relative z-[5] flex min-h-svh items-start pb-16 pt-36 sm:pb-20 sm:pt-40 lg:min-h-[900px] lg:items-center lg:pb-24 lg:pt-32">
+      <div className="section relative z-[5] flex items-start pb-16 pt-36 sm:min-h-svh sm:pb-20 sm:pt-40 lg:min-h-[900px] lg:items-center lg:pb-24 lg:pt-32">
         <div className="section-inner w-full">
           <motion.div
             className="max-w-[1120px]"
