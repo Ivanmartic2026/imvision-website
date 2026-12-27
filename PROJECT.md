@@ -9,7 +9,7 @@ Marketing website for **IM Vision**, a premium European LED‑display company. T
 - **Bilingual:** English (default, at `/`) and Swedish (at `/sv/…`).
 - Marketing site with a **thin server layer** (one App Router API route for form submissions). No database, no logged‑in users. Runs on Vercel's Next.js serverless runtime.
 - Repo: `github.com/Ivanmartic2026/imvision-website`, branch `main`.
-- Production domain: **imvision.se** (see §7 — not yet pointed at this project).
+- Production domain: **imvision.se** — connected and live (see §7).
 
 ## 2. Tech stack
 
@@ -93,7 +93,7 @@ public/images/projects/         # project photos
 
 ### Forms
 - `ContactForm` and `ServiceForm` (react-hook-form + zod). They **POST to an endpoint if one is set**, else fall back to a `mailto:` link. Confirmation copy is honest about which happened. Honeypot spam trap included.
-- **Both forms POST `FormData` (fields + file attachments) to the App Router route `src/app/api/contact/route.ts`**, which emails the enquiry to `sales@imvision.se` via **Resend** (`src/lib/email.ts`) with the files attached. No `mailto:` on submit. `replyTo` = the submitter's email. Honeypot + server‑side required‑field validation. Success/error states are shown in‑page; the submit button disables + shows a spinner while sending.
+- **Both forms POST `FormData` (fields + file attachments) to the App Router route `src/app/api/contact/route.ts`**, which emails the enquiry to `info@imvision.se` via **Resend** (`src/lib/email.ts`) with the files attached. No `mailto:` on submit. `replyTo` = the submitter's email. Honeypot + server‑side required‑field validation. Success/error states are shown in‑page; the submit button disables + shows a spinner while sending.
 - The `mailto:` **links** that remain (footer, "prefer email" card, privacy/terms pages) are intentional "email us" links — not form submissions.
 - ⚠️ **Attachments:** Vercel serverless caps request bodies (~4.5 MB). The route rejects >4 MB total attachments with a clear error. For larger files, move to Vercel Blob and email links (future work).
 - Requires `RESEND_API_KEY` (see §9) to actually send.
@@ -111,7 +111,7 @@ Everything routes through **`src/lib/seo.ts`**. Use the helpers; don't hand‑ro
   - `faqLd(items)` — on `/support`.
 - **`robots.ts`** → generates `dist/robots.txt` (allow all + Sitemap + Host). See §8.
 - **`sitemap.ts`** → `dist/sitemap.xml`. It **only lists indexable pages**: `projects.filter(p => p.verified === true)`. Unverified/draft projects are `noindex` (set in their `generateMetadata`) and **must stay out of the sitemap**. Each URL carries `alternates.languages` (hreflang).
-- **NAP** (name/address/phone) lives in `CONTACT` in `seo.ts`: IM Vision · sales@imvision.se · +46 8 505 204 80 · Spånga, Stockholm, SE. Keep it identical everywhere (footer, schema, Google Business Profile).
+- **NAP** (name/address/phone) lives in `CONTACT` in `seo.ts`: IM Vision Group AB · info@imvision.se · 010 330 46 36 (+46103304636) · Herkulesvägen 56, 553 02 Jönköping, SE (head office; warehouse/office in Saltsjö-Boo, Stockholm — `STOCKHOLM_LOCATION`). Keep it identical everywhere (footer, schema, Google Business Profile).
 - **`SOCIAL_PROFILES`** in `seo.ts` (currently empty) feeds `sameAs` — paste LinkedIn/Instagram/etc. URLs to strengthen the entity.
 
 ## 7. Deployment
@@ -145,7 +145,7 @@ All optional — features stay inert until set, then activate on redeploy:
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Renders `<meta name="google-site-verification">` (Search Console HTML‑tag method). |
 | `NEXT_PUBLIC_GA_ID` (`G-XXXXXXX`) | Loads GA4 **after** cookie consent (opt‑in, IP‑anonymised). No GA ID ⇒ no cookies, no banner. |
 | **`RESEND_API_KEY`** | **Required for the forms to send email** (from resend.com). Without it, `/api/contact` returns 500 and the form shows its error state. |
-| `MAIL_TO` | Recipient. Defaults to `sales@imvision.se`. |
+| `MAIL_TO` | Recipient. Defaults to `info@imvision.se`. |
 | `MAIL_FROM` | Verified Resend sender, e.g. `IM Vision <noreply@imvision.se>`. Defaults to Resend's onboarding sender (testing only — verify `imvision.se` in Resend for production). |
 
 ## 10. Current status
