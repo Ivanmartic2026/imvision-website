@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { QuoteCta } from "@/components/providers/QuickQuote";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Locale, localizedHref } from "@/lib/i18n";
+import { Locale } from "@/lib/i18n";
 
 export function ContactCTA({ locale = "en" }: { locale?: Locale }) {
   return (

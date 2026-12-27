@@ -6,7 +6,6 @@ import { Footer } from "@/components/layout/Footer";
 import { SalesMidCta } from "@/components/sections/sales/SalesMidCta";
 import { RentalQuickForm } from "@/components/sections/rental/RentalQuickForm";
 import { QuoteCta } from "@/components/providers/QuickQuote";
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/effects/Reveal";
 import { StaggerReveal, StaggerItem } from "@/components/effects/StaggerReveal";
 import { JsonLd } from "@/components/seo/JsonLd";

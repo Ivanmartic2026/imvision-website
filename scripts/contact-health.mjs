@@ -31,7 +31,6 @@ async function probe(path) {
     const res = await fetch(url, { method: "GET", signal: controller.signal, redirect: "manual" });
     const type = res.headers.get("content-type") || "";
     const isHtml = type.includes("text/html");
-    const body = isHtml ? (await res.text()).slice(0, 200) : "";
 
     if (isHtml) {
       return { ok: false, status: res.status, detail: `returned HTML (SPA fallthrough) — nginx /api/ is probably proxied to the wrong port` };
