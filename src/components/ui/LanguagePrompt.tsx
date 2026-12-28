@@ -19,7 +19,15 @@ export function LanguagePrompt() {
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(() => getStoredLocale() === null);
   const [exiting, setExiting] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<Locale>(pathname.startsWith("/sv") ? "sv" : "en");
+  const [activeLocale, setActiveLocale] = useState<Locale>(() => {
+    if (pathname.startsWith("/sv")) return "sv";
+    // First visit: preselect the browser's language so the likely choice is
+    // one click away instead of two (the gate itself stays — owner decision).
+    if (typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("sv")) {
+      return "sv";
+    }
+    return "en";
+  });
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

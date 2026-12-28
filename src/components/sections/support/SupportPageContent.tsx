@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Download, MessageCircle, ArrowRight } from "lucide-react";
+import { BookOpen, Download, LayoutDashboard, MessageCircle, ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -39,6 +39,13 @@ const copy = {
         description: "Describe the fault or the question and we reply within 24 hours.",
         href: "/contact/?topic=service",
         cta: "Report an issue",
+      },
+      {
+        icon: LayoutDashboard,
+        title: "Customer portal",
+        description: "Log in to IM Flow to follow your installations, service cases and agreements.",
+        href: "https://flow.imvision.se/",
+        cta: "Open portal",
       },
     ],
     faqTitle: "Frequently asked questions",
@@ -103,6 +110,13 @@ const copy = {
         href: "/contact/?topic=service",
         cta: "Anmäl ärende",
       },
+      {
+        icon: LayoutDashboard,
+        title: "Kundportal",
+        description: "Logga in i IM Flow för att följa era installationer, serviceärenden och avtal.",
+        href: "https://flow.imvision.se/",
+        cta: "Öppna portalen",
+      },
     ],
     faqTitle: "Vanliga frågor",
     faqs: [
@@ -162,7 +176,7 @@ export function SupportPageContent({ locale = "en" }: { locale?: Locale }) {
                 {locale === "sv" ? "Läs om serviceavtal och underhåll" : "Service agreements and maintenance"}
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
               {t.resources.map((resource, index) => (
                 <Reveal key={resource.title} delay={index * 0.1}>
                   <div className="premium-card flex h-full flex-col bg-bg-elevated p-8">

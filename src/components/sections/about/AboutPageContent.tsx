@@ -52,6 +52,10 @@ const copy = {
     ctaBody:
       "Whether you are exploring LED for the first time or scaling an existing network, we would love to hear from you.",
     ctaButton: "Get a quote",
+    founderName: "Ivan Martic",
+    founderRole: "Founder, IM Vision Group AB",
+    founderQuote:
+      "Every installation we deliver carries our name. That is why we take responsibility for the whole chain — design, engineering, installation and operation.",
   },
   sv: {
     label: "Om oss",
@@ -95,6 +99,10 @@ const copy = {
     ctaBody:
       "Oavsett om ni utforskar LED för första gången eller skalar upp ett befintligt nätverk vill vi gärna höra från er.",
     ctaButton: "Få offert",
+    founderName: "Ivan Martic",
+    founderRole: "Grundare, IM Vision Group AB",
+    founderQuote:
+      "Varje installation vi levererar bär vårt namn. Därför tar vi ansvar för hela kedjan — design, projektering, installation och drift.",
   },
 };
 
@@ -146,6 +154,24 @@ export function AboutPageContent({ locale = "en" }: { locale?: Locale }) {
                   </div>
                 </Reveal>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-space">
+          <div className="section-inner">
+            <div className="mx-auto max-w-3xl text-center">
+              <Reveal>
+                <p className="font-serif text-2xl font-light italic leading-relaxed text-text-primary sm:text-3xl">
+                  &ldquo;{t.founderQuote}&rdquo;
+                </p>
+                <p className="mt-6 text-sm font-medium uppercase tracking-[0.14em] text-text-primary">
+                  {t.founderName}
+                </p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-text-muted">
+                  {t.founderRole}
+                </p>
+              </Reveal>
             </div>
           </div>
         </section>

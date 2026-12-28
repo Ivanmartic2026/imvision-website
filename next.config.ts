@@ -56,6 +56,11 @@ const nextConfig: NextConfig = {
       // 2026-07-27): 9 clicks, 196 impressions, average position 3.1 — all of it
       // landing on a 404.
       ["/felanmalan", "/sv/support/"],
+      // Customer-portal paths (GSC: /login 487 impressions). Destination is the
+      // support page with the IM Flow customer-portal card (2026-12-28).
+      ["/login", "/sv/support/"],
+      ["/register", "/sv/support/"],
+      ["/forgot-password", "/sv/support/"],
     ];
 
     // English-language legacy URLs. These were missed when the Swedish list above
@@ -85,11 +90,14 @@ const nextConfig: NextConfig = {
       ["/support@imvision.se", "/support/"],
     ];
 
-    // Deliberately NOT redirected: /login (3 clicks, 487 impressions), /register
-    // (14) and /forgot-password (2). They point at a customer portal this
+    // Deliberately NOT redirected before: /login (3 clicks, 487 impressions), /register
+    // (14) and /forgot-password (2) point at a customer portal this
     // marketing site does not have. Sending portal traffic to a marketing page
     // would be a soft 404 and worse UX than the current 404 — the destination is
     // a business decision (admin.imvision.se?), tracked in SEO-ACTION-PLAN.md.
+    // 2026-12-28: /support/ now carries a Customer-portal card linking IM Flow
+    // (flow.imvision.se), so portal-intent traffic lands somewhere real.
+    // /login → /support/ in both languages; /register + /forgot-password follow.
 
     // Emit both slash and no-slash variants (trailingSlash: true is on).
     const legacyRedirects = [...legacy, ...legacyEn].flatMap(([source, destination]) => [

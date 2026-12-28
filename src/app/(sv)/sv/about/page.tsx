@@ -15,6 +15,21 @@ export default function SwedishAboutPage() {
     <>
       <AboutPageContent locale="sv" />
       <JsonLd data={pageBreadcrumbLd("sv", "/about/", "Om IM Vision")} />
+      {/* Namngiven grundare — tydligaste E-E-A-T-signalen (SEO-handlingsplan). */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Ivan Martic",
+          jobTitle: "Grundare",
+          url: "https://imvision.se/sv/about/",
+          worksFor: {
+            "@type": "Organization",
+            name: "IM Vision Group AB",
+            url: "https://imvision.se/",
+          },
+        }}
+      />
     </>
   );
 }

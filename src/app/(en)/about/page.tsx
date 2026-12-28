@@ -16,6 +16,21 @@ export default function AboutPage() {
     <>
       <AboutPageContent locale="en" />
       <JsonLd data={pageBreadcrumbLd("en", "/about/", "About IM Vision")} />
+      {/* Named founder — the site's clearest E-E-A-T signal (SEO action plan). */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Ivan Martic",
+          jobTitle: "Founder",
+          url: "https://imvision.se/about/",
+          worksFor: {
+            "@type": "Organization",
+            name: "IM Vision Group AB",
+            url: "https://imvision.se/",
+          },
+        }}
+      />
     </>
   );
 }
