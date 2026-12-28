@@ -72,7 +72,7 @@ Full redovisning: [`PROJECT-CONTENT-ENHANCEMENT-REPORT.md`](./PROJECT-CONTENT-EN
 
 | Prio | Evidens | Fråga / URL | Klick | Expo | CTR | Pos | Rekommenderad ändring | Riktning | Insats | Status | Beroende |
 |---|---|---|---:|---:|---:|---:|---|---|---|---|---|
-| **P1** | Näst största avsikten efter varumärket. Sajten har ingen kundportal; `admin.imvision.se` (157 expo) och `new-admin.imvision.se` (18 expo) finns och rankar | `www/login` · frågan `imvision login` | 3 | 487 | 0,6 % | 10,4 | Bestäm destination: kundportal, supportsida med portallänk, eller behåll 404. **Redirect till en marknadsföringssida vore soft 404 — gör inte det** | Beror på beslut. Hög evidens för att problemet finns | 30 min när beslutat | **Blockerad** | Finns en kundportal? Var? |
+| **P1** | Näst största avsikten efter varumärket. | `www/login` · frågan `imvision login` | 3 | 487 | 0,6 % | 10,4 | **Löst 2026-12-28:** support-sidan har ett Customer-portal-kort → IM Flow (`flow.imvision.se`); `/login`, `/register`, `/forgot-password` → `/sv/support/`. Inte en soft 404 eftersom destinationen bär portallänken | — | 1 h | **Klar** | — |
 | P3 | Samma avsikt, mindre volym | `www/register`, `www/forgot-password` | 0 | 16 | 0 % | 4,6 | Följer beslutet ovan | — | 10 min | **Blockerad** | Som ovan |
 
 ---
@@ -118,7 +118,7 @@ Full redovisning: [`PROJECT-CONTENT-ENHANCEMENT-REPORT.md`](./PROJECT-CONTENT-EN
 
 ## Beslut som väntar på dig
 
-1. **Destination för `/login`** — 487 exponeringar. Finns en kundportal, och är `admin.imvision.se` rätt adress för kunder?
+1. ~~**Destination för `/login`**~~ — **avgjort 2026-12-28:** kundportal = IM Flow (`flow.imvision.se`), länkad från support-sidans Customer-portal-kort; portalvägar redirectar dit.
 3. **Faktaunderlag för projektsidorna** — mått, år, uppdragsgivare, teknik. Utan detta kan innehållsarbetet inte göras utan att uppfinna påståenden, och innehåll är enda vägen till icke-varumärkestrafik.
 4. **Namngiven expert** för E-E-A-T.
 5. **PageSpeed-API-nyckel** — annars finns ingen prestandamätning alls.
@@ -130,7 +130,7 @@ Full redovisning: [`PROJECT-CONTENT-ENHANCEMENT-REPORT.md`](./PROJECT-CONTENT-EN
 
 - **Inga irreversibla åtgärder i Search Console.** Inga removals, ingen sitemap inskickad, ingen property borttagen, inga behörighets- eller ägarskapsändringar, ingen massbegäran om indexering. Endast läsning, filterbyten och tre URL-inspektioner.
 - **Inga Search Console-exporter i Git.** Siffrorna i rapporterna är sammanställda; råexporter ligger utanför repot.
-- **Ingen redirect för `/login`** — det vore en soft 404 utan ett verkligt portalmål.
+- ~~**Ingen redirect för `/login`**~~ — gjord 2026-12-28 när support-sidan fick ett verkligt portalmål (IM Flow-kortet); se ovan.
 - **Ingen innehållskonsolidering eller canonical-ändring** — kannibaliseringen var gammal-mot-ny och löses korrekt av 308-redirects.
 - **Ingen ändring av rörelsedesignen** trots att den är sajtens största prestandaproblem — det är ett synligt produktbeslut.
 - **Ingen ändring av samtyckesflödet eller gtag-laddningen** — GDPR-känslig kod.
