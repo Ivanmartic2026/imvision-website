@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMeta({
   path: "/sales/",
   // Owner decision (MASTERPROMPT §2): "LED screens" everywhere — "digital signage"
   // must not appear in visible text, titles, meta, OG/Twitter or alt text.
-  title: "Permanent LED Screens for Retail, Property and Public Spaces",
+  title: "Permanent LED Screens for Retail & Property",
   description:
     "IM Vision designs, engineers, installs and services permanent LED screens for retail, property and public spaces. We reply within 24 hours.",
   image: "/images/photon-material/permanent-retail.jpg",

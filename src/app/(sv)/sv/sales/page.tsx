@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMeta({
   path: "/sales/",
   // Owner decision (MASTERPROMPT §2): "LED-skärmar" everywhere — never
   // "digital skyltning" in visible text, titles, meta, OG/Twitter or alt text.
-  title: "Permanenta LED-skärmar för butik, fastighet och offentlig miljö",
+  title: "Permanenta LED-skärmar för butik & fastighet",
   description:
     "IM Vision projekterar, installerar och servar permanenta LED-skärmar för butik, fastighet och offentlig miljö i Norden och Europa. Ni får offert inom 24 timmar.",
   image: "/images/photon-material/permanent-retail.jpg",

@@ -141,7 +141,7 @@ export function Header({
                 className={cn(
                   "relative py-3 text-[13px] font-medium tracking-[0.01em] transition-colors duration-[600ms] ease-[cubic-bezier(.22,.61,.36,1)] after:absolute after:bottom-1 after:left-0 after:h-px after:transition-[width,background-color] after:duration-[700ms] after:ease-[cubic-bezier(.22,.61,.36,1)]",
                   isActive(localizedHref(locale, link.href))
-                    ? "text-text-primary after:w-full after:bg-accent"
+                    ? "font-semibold text-text-primary after:w-full after:bg-accent after:h-[2px]"
                     : "text-text-secondary after:w-0 after:bg-accent/70 hover:text-text-primary hover:after:w-full"
                 )}
               >

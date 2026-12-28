@@ -46,6 +46,12 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
           sizes="100vw"
           className="object-cover object-[62%_center]"
           priority
+          // LCP image: bypass the on-demand optimizer. The file is pre-compressed
+          // and served from the CDN edge — a cold /_next/image transform added
+          // ~1 s load time and moved first-paint TTFB from ~100 ms to ~700 ms in
+          // Lighthouse (measured 2026-12-28). Real visitors after a deploy pay
+          // that cost; unoptimized keeps the hero on the fast static path.
+          unoptimized
         />
       </motion.div>
       <div className="media-grade absolute inset-0" />

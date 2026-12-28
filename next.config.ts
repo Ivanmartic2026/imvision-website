@@ -105,6 +105,14 @@ const nextConfig: NextConfig = {
         destination: "https://imvision.se/:path*",
         permanent: true,
       },
+      // Next's internal not-found route answers 200 when hit directly, which put
+      // /_not-found/ in Google's index as a soft-200. /404/ serves the same
+      // not-found page with a real 404 status, so bounce there.
+      {
+        source: "/_not-found/",
+        destination: "/404/",
+        permanent: false,
+      },
       ...legacyRedirects,
     ];
   },

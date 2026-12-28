@@ -116,7 +116,7 @@ export default function RentalPage() {
                   </p>
                 </Reveal>
                 <Reveal delay={0.22} className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
-                  <QuoteCta locale="en" source="rental_hero" category="rental" className="px-7 text-base" icon={<ArrowRight size={18} />} />
+                  <QuoteCta locale="en" source="rental_hero" category="rental" className="px-7 text-base" icon={<ArrowRight size={18} />}>Get a rental quote</QuoteCta>
                   <a href="#rental-scope" className="tap justify-center gap-2 px-2 text-sm font-semibold text-text-primary underline decoration-accent underline-offset-4">
                     Explore rental
                     <ArrowDown size={16} />
